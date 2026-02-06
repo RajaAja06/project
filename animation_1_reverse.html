@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Animasi JavaScript</title>
+
+    <style>
+        #container {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            background: rgb(255, 204, 0);
+        }
+
+        #animate {
+            width: 50px;
+            height: 50px;
+            position: absolute;
+            background-color: rgb(0, 0, 0);
+            left: 350px;
+            top: 350px;
+        }
+    </style>
+
+    <script>
+        var pos = 350;
+        var id = null;
+
+        function play() {
+            if (id !== null) return; 
+
+            var elem = document.getElementById("animate");
+
+            id = setInterval(function () {
+                if (pos === 0) {
+                    clearInterval(id);
+                    id = null;
+                } else {
+                    pos--;
+                    elem.style.left = pos + "px";
+                    elem.style.top  = pos + "px";
+                }
+            }, 5);
+        }
+
+        function stop() {
+            clearInterval(id);
+            id = null; 
+        }
+    </script>
+</head>
+
+<body>
+    <p>
+        <input type="button" value="Play" onclick="play()">
+        <input type="button" value="Stop" onclick="stop()">
+    </p>
+
+    <div id="container">
+        <div id="animate"></div>
+    </div>
+</body>
+</html>

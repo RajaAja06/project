@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Animasi JavaScript</title>
+
+    <style>
+        /* Container sebagai area gerak animasi */
+        #container {
+            width: 400px;              /* Lebar area */
+            height: 400px;             /* Tinggi area */
+            position: relative;        /* Agar child bisa absolute */
+            background: yellow;
+        }
+
+        /* Kotak yang dianimasikan */
+        #animate {
+            width: 50px;               /* Lebar kotak */
+            height: 50px;              /* Tinggi kotak */
+            position: absolute;        /* Bisa digerakkan */
+            background-color: red;
+
+            /* Posisi awal di kanan bawah */
+            left: 350px;               /* 400 - 50 */
+            top: 350px;
+        }
+    </style>
+
+    <script>
+        /* Variabel global untuk menyimpan posisi dan interval */
+        var pos = 350;     // Posisi awal (X dan Y)
+        var id = null;     // Menyimpan ID setInterval
+
+        /* Fungsi untuk menjalankan animasi */
+        function play() {
+
+            // Mencegah animasi berjalan lebih dari satu kali
+            if (id !== null) return;
+
+            // Mengambil elemen kotak
+            var elem = document.getElementById("animate");
+
+            // setInterval menjalankan fungsi setiap 5 ms
+            id = setInterval(function () {
+
+                // Jika sudah sampai kiri atas, animasi berhenti
+                if (pos === 0) {
+                    clearInterval(id); // Menghentikan interval
+                    id = null;
+                } else {
+                    pos--; // Mengurangi posisi → bergerak ke kiri & atas
+
+                    // Mengatur posisi kotak
+                    elem.style.left = pos + "px";
+                    elem.style.top  = pos + "px";
+                }
+
+            }, 5);
+        }
+
+        /* Fungsi untuk menghentikan animasi (pause) */
+        function stop() {
+            clearInterval(id); // Menghentikan animasi
+            id = null;         // Posisi tetap tersimpan
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Tombol kontrol animasi -->
+    <p>
+        <input type="button" value="Play" onclick="play()">
+        <input type="button" value="Stop" onclick="stop()">
+    </p>
+
+    <!-- Area animasi -->
+    <div id="container">
+        <div id="animate"></div>
+    </div>
+
+</body>
+</html>
